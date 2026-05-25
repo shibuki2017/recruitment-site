@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ハイクラス転職エージェント | APEX Recruitment</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0d2149;
+    --navy-dark: #071530;
+    --navy-mid: #1a3a6e;
+    --gold: #b8922a;
+    --gold-light: #d4a93a;
+    --gray-light: #f5f6f8;
+    --gray-border: #e0e4ea;
+    --text-dark: #1a2740;
+    --text-mid: #4a5568;
+  }
+
+  body { font-family: 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif; color: var(--text-dark); }
+
+  a { text-decoration: none; color: inherit; }
+
+  /* ===== HEADER ===== */
+  header {
+    position: sticky; top: 0; z-index: 100;
+    background: #fff;
+    border-bottom: 1px solid var(--gray-border);
+    padding: 0 32px;
+    height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+
+  .logo {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .logo-icon {
+    width: 44px; height: 44px;
+    background: var(--navy);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-weight: 900; font-size: 13px; letter-spacing: -0.5px;
+  }
+  .logo-text { line-height: 1.3; }
+  .logo-text .sub { font-size: 11px; color: var(--text-mid); }
+  .logo-text .main { font-size: 17px; font-weight: 700; color: var(--navy); }
+
+  nav { display: flex; align-items: center; gap: 28px; }
+  .nav-item {
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    font-size: 12px; color: var(--text-mid); cursor: pointer;
+    transition: color 0.2s;
+  }
+  .nav-item:hover { color: var(--navy); }
+  .nav-icon { font-size: 20px; }
+
+  .hamburger {
+    width: 36px; height: 36px; cursor: pointer;
+    display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 4px;
+  }
+  .hamburger span { display: block; height: 2px; background: var(--navy); border-radius: 2px; }
+
+  /* ===== HERO ===== */
+  .hero {
+    position: relative; overflow: hidden;
+    background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-mid) 60%, #2a4a8a 100%);
+    min-height: 420px;
+    display: flex; align-items: center;
+    padding: 60px 80px;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23ffffff' stop-opacity='0.03'/%3E%3Cstop offset='100%25' stop-color='%23ffffff' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='url(%23g)' width='600' height='400'/%3E%3C/svg%3E") center/cover;
+    opacity: 0.4;
+  }
+
+  .hero-photo {
+    position: absolute; right: 0; top: 0; bottom: 0; width: 45%;
+    background: linear-gradient(to left, rgba(13,33,73,0) 0%, var(--navy-dark) 100%),
+                linear-gradient(160deg, #2d4a7a 0%, #4a6a9a 50%, #6a8ab0 100%);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-photo-placeholder {
+    width: 100%; height: 100%;
+    background: linear-gradient(160deg, rgba(100,140,200,0.3) 0%, rgba(150,180,220,0.2) 100%);
+    display: flex; align-items: flex-end; justify-content: center; padding-bottom: 20px;
+  }
+
+  .hero-content { position: relative; z-index: 1; max-width: 560px; }
+
+  .hero h1 {
+    font-size: 42px; font-weight: 900;
+    color: #fff; line-height: 1.3; margin-bottom: 36px;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.3);
+  }
+
+  .hero-btns { display: flex; flex-direction: column; gap: 14px; max-width: 380px; }
+
+  .btn-primary {
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--gold);
+    color: #fff; font-size: 17px; font-weight: 700;
+    padding: 18px 28px; border-radius: 4px;
+    border: none; cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    box-shadow: 0 4px 16px rgba(184,146,42,0.4);
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  .btn-secondary {
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(255,255,255,0.12);
+    border: 1.5px solid rgba(255,255,255,0.5);
+    color: #fff; font-size: 17px; font-weight: 700;
+    padding: 18px 28px; border-radius: 4px;
+    cursor: pointer; transition: background 0.2s;
+  }
+  .btn-secondary:hover { background: rgba(255,255,255,0.2); }
+
+  .hero-link {
+    color: #fff; font-size: 14px; display: flex; align-items: center; gap: 6px;
+    margin-top: 8px; padding: 4px 0;
+    transition: opacity 0.2s;
+  }
+  .hero-link:hover { opacity: 0.75; }
+  .hero-link .label { font-weight: 600; }
+  .arrow { font-size: 16px; }
+
+  /* ===== NEWS TICKER ===== */
+  .news-bar {
+    background: #fff; border-bottom: 1px solid var(--gray-border);
+    padding: 12px 40px;
+    display: flex; align-items: center; gap: 16px; font-size: 13px;
+    cursor: pointer; transition: background 0.2s;
+  }
+  .news-bar:hover { background: var(--gray-light); }
+  .news-date { color: var(--text-mid); flex-shrink: 0; }
+  .news-tag {
+    background: #e74c3c; color: #fff; font-size: 11px;
+    padding: 2px 8px; border-radius: 2px; flex-shrink: 0; font-weight: 700;
+  }
+  .news-text { flex: 1; color: var(--text-dark); }
+  .news-chevron { margin-left: auto; color: var(--text-mid); }
+
+  /* ===== SECTIONS ===== */
+  section { padding: 60px 80px; }
+
+  .section-title {
+    font-size: 22px; font-weight: 900; color: var(--navy);
+    display: flex; align-items: baseline; gap: 16px; margin-bottom: 28px;
+  }
+  .section-title a {
+    font-size: 13px; font-weight: 600; color: var(--navy);
+    border-bottom: 1px solid var(--navy); line-height: 1;
+  }
+
+  /* ===== JOB LISTINGS ===== */
+  .jobs-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 40px;
+  }
+
+  .job-column {}
+  .job-list { border-top: 1px solid var(--gray-border); }
+
+  .job-item {
+    display: flex; align-items: center; gap: 16px;
+    padding: 16px 12px 16px 0;
+    border-bottom: 1px solid var(--gray-border);
+    cursor: pointer; transition: background 0.15s;
+    text-decoration: none;
+  }
+  .job-item:hover { background: var(--gray-light); margin: 0 -12px; padding-left: 12px; }
+
+  .job-salary {
+    flex-shrink: 0; width: 110px;
+  }
+  .salary-label {
+    font-size: 10px; color: #fff; background: var(--navy-mid);
+    padding: 2px 6px; border-radius: 2px; display: inline-block; margin-bottom: 4px;
+  }
+  .salary-range { font-size: 13px; font-weight: 700; color: var(--gold); line-height: 1.3; }
+
+  .job-info { flex: 1; }
+  .job-title { font-size: 14px; font-weight: 700; color: var(--text-dark); margin-bottom: 4px; line-height: 1.4; }
+  .job-company { font-size: 12px; color: var(--text-mid); }
+
+  .job-arrow { color: var(--navy-mid); font-size: 16px; flex-shrink: 0; }
+
+  /* ===== SEARCH GRID ===== */
+  .search-section { background: #fff; }
+  .search-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
+
+  .search-category h3 {
+    font-size: 18px; font-weight: 900; color: var(--navy);
+    border-left: 4px solid var(--gold); padding-left: 12px;
+    margin-bottom: 20px;
+  }
+
+  .search-list { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--gray-border); border-left: 1px solid var(--gray-border); }
+
+  .search-item {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 16px;
+    border-right: 1px solid var(--gray-border); border-bottom: 1px solid var(--gray-border);
+    font-size: 13px; font-weight: 500; color: var(--text-dark);
+    cursor: pointer; transition: background 0.15s;
+  }
+  .search-item:hover { background: var(--gray-light); color: var(--navy); }
+  .search-item .si-arrow { color: var(--navy-mid); font-size: 12px; }
+
+  /* ===== STRENGTHS ===== */
+  .strengths-section {
+    background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-mid) 100%);
+    text-align: center; padding: 72px 80px;
+  }
+
+  .strengths-section h2 {
+    font-size: 28px; font-weight: 900; color: #fff; margin-bottom: 48px;
+  }
+
+  .strengths-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+
+  .strength-card {
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 4px; padding: 40px 32px;
+    cursor: pointer; transition: background 0.2s;
+  }
+  .strength-card:hover { background: rgba(255,255,255,0.08); }
+
+  .strength-num {
+    font-size: 13px; font-weight: 700; color: var(--gold-light);
+    letter-spacing: 2px; margin-bottom: 20px;
+  }
+
+  .strength-card h3 {
+    font-size: 17px; font-weight: 700; color: #fff; line-height: 1.6; margin-bottom: 20px;
+  }
+
+  .strength-chevron { color: rgba(255,255,255,0.5); font-size: 20px; }
+
+  /* ===== FLOW ===== */
+  .flow-section { background: var(--gray-light); }
+  .flow-section h2 {
+    font-size: 28px; font-weight: 900; color: var(--navy);
+    text-align: center; margin-bottom: 48px;
+  }
+
+  .flow-steps {
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    position: relative;
+  }
+
+  .flow-steps::before {
+    content: ''; position: absolute;
+    top: 28px; left: 10%; right: 10%; height: 2px;
+    background: linear-gradient(to right, var(--gold) 0%, var(--gold) 100%);
+    z-index: 0;
+  }
+
+  .flow-step {
+    background: #fff; border: 1px solid var(--gray-border);
+    border-radius: 4px; padding: 28px 20px;
+    text-align: center; position: relative; z-index: 1;
+    margin: 0 6px;
+  }
+
+  .step-label {
+    font-size: 11px; font-weight: 700; color: var(--gold);
+    letter-spacing: 1px; margin-bottom: 6px;
+  }
+
+  .step-num { font-size: 13px; font-weight: 900; color: var(--gold); margin-bottom: 12px; }
+
+  .flow-step h3 {
+    font-size: 15px; font-weight: 900; color: var(--navy);
+    margin-bottom: 14px; padding-bottom: 12px;
+    border-bottom: 1px solid var(--gray-border);
+  }
+
+  .flow-step p { font-size: 12px; color: var(--text-mid); line-height: 1.7; text-align: left; }
+
+  /* ===== STATISTICS ===== */
+  .stats-section { background: #fff; text-align: center; }
+  .stats-section h2 { font-size: 28px; font-weight: 900; color: var(--navy); margin-bottom: 48px; }
+  .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+
+  .stat-card {
+    border: 1px solid var(--gray-border); border-radius: 8px;
+    padding: 40px 24px;
+    background: linear-gradient(135deg, #fff 0%, var(--gray-light) 100%);
+  }
+
+  .stat-num {
+    font-size: 52px; font-weight: 900; color: var(--navy); line-height: 1;
+    margin-bottom: 8px;
+  }
+  .stat-num span { font-size: 24px; }
+  .stat-label { font-size: 14px; color: var(--text-mid); font-weight: 600; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--navy-dark); color: rgba(255,255,255,0.7);
+    padding: 48px 80px 24px;
+  }
+
+  .footer-grid { display: grid; grid-template-columns: 240px 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+
+  .footer-logo .logo-text .main { color: #fff; font-size: 20px; }
+  .footer-logo .logo-text .sub { color: rgba(255,255,255,0.5); }
+  .footer-logo p { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 12px; line-height: 1.7; }
+
+  .footer-col h4 { font-size: 13px; font-weight: 700; color: #fff; margin-bottom: 16px; }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 10px; }
+  .footer-col a { font-size: 12px; color: rgba(255,255,255,0.6); transition: color 0.2s; }
+  .footer-col a:hover { color: #fff; }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 20px; text-align: center;
+    font-size: 11px; color: rgba(255,255,255,0.4);
+  }
+
+  /* ===== SCROLL TOP ===== */
+  .scroll-top {
+    position: fixed; bottom: 24px; right: 24px;
+    width: 52px; height: 52px;
+    background: var(--navy); color: #fff;
+    border-radius: 4px; border: none; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 2px; font-size: 10px; font-weight: 700;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+    transition: background 0.2s; z-index: 200;
+  }
+  .scroll-top:hover { background: var(--navy-mid); }
+  .scroll-top .st-arrow { font-size: 16px; line-height: 1; }
+
+  /* ===== FLOATING CTA ===== */
+  .float-cta {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 150;
+    background: rgba(255,255,255,0.95);
+    border-top: 1px solid var(--gray-border);
+    padding: 12px 40px;
+    display: flex; align-items: center; justify-content: center; gap: 20px;
+    backdrop-filter: blur(8px);
+    transform: translateY(100%); transition: transform 0.3s;
+  }
+  .float-cta.visible { transform: translateY(0); }
+  .float-cta span { font-size: 13px; color: var(--text-mid); }
+  .float-cta .btn-primary { padding: 14px 36px; font-size: 15px; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 960px) {
+    section { padding: 40px 24px; }
+    .hero { padding: 40px 24px; min-height: 340px; }
+    .hero h1 { font-size: 28px; }
+    .hero-photo { width: 35%; }
+    .jobs-grid, .search-grid, .strengths-grid, .stats-grid { grid-template-columns: 1fr; }
+    .flow-steps { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .flow-steps::before { display: none; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    header { padding: 0 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <a href="#" class="logo">
+    <div class="logo-icon">APEX</div>
+    <div class="logo-text">
+      <div class="sub">ハイクラス転職</div>
+      <div class="main">エージェント</div>
+    </div>
+  </a>
+  <nav>
+    <div class="nav-item">
+      <span class="nav-icon">🔖</span>
+      <span>保存済み</span>
+    </div>
+    <div class="nav-item">
+      <span class="nav-icon">👤</span>
+      <span>新規登録</span>
+    </div>
+    <div class="nav-item">
+      <span class="nav-icon">🏠</span>
+      <span>Mypage</span>
+    </div>
+    <div class="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-photo">
+    <div class="hero-photo-placeholder"></div>
+  </div>
+  <div class="hero-content">
+    <h1>厳選ハイクラス求人が<br>ここにある。</h1>
+    <div class="hero-btns">
+      <button class="btn-primary">
+        転職支援サービスに登録する <span class="arrow">›</span>
+      </button>
+      <button class="btn-secondary">
+        CXO／執行役員以上の方はこちら <span class="arrow">›</span>
+      </button>
+      <a href="#" class="hero-link">
+        ご登録済みの方 <span class="label">求人紹介を申し込む</span> <span class="arrow">›</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- NEWS TICKER -->
+<div class="news-bar">
+  <span class="news-date">2026.03.23</span>
+  <span class="news-tag">!</span>
+  <span class="news-text">APEXリクルートメントを装った不審なSMSメッセージにご注意ください</span>
+  <span class="news-chevron">∨</span>
+</div>
+
+<!-- JOB LISTINGS -->
+<section style="background:#fff;">
+  <div class="jobs-grid">
+    <div class="job-column">
+      <div class="section-title">CxOクラスの求人 <a href="#">一覧へ ›</a></div>
+      <div class="job-list">
+        <a class="job-item" href="#">
+          <div class="job-salary">
+            <div class="salary-label">想定年収</div>
+            <div class="salary-range">900万円 - 2000万円</div>
+          </div>
+          <div class="job-info">
+            <div class="job-title">CMO（Chief Marketing Officer）</div>
+            <div class="job-company">Xメディカルグループ株式会社</div>
+          </div>
+          <div class="job-arrow">›</div>
+        </a>
+        <a class="job-item" href="#">
+          <div class="job-salary">
+            <div class="salary-label">想定年収</div>
+            <div class="salary-range">1000万円 - 1700万円</div>
+          </div>
+          <div class="job-info">
+            <div class="job-title">CTO候補（テックリード）【ビジネス音声×AIプラットフォーム】</div>
+            <div class="job-company">エピックベース株式会社</div>
+          </div>
+          <div class="job-arrow">›</div>
+        </a>
+        <a class="job-item" href="#">
+          <div class="job-salary">
+            <div class="salary-label">想定年収</div>
+            <div class="salary-range">1200万円 - 2500万円</div>
+          </div>
+          <div class="job-info">
+            <div class="job-title">VP of Product【プロダクトプラットフォーム本部】</div>
+            <div class="job-company">Ubie株式会社</div>
+          </div>
+          <div class="job-arrow">›</div>
+        </a>
+        <a class="job-item" href="#">
+          <div class="job-salary">
+            <div class="salary-label">想定年収</div>
+            <div class="salary-range">1000万円 〜 2500万円</div>
+          </div>
+          <div class="job-info">
+            <div class="job-title">【公共セクターCOO候補】個人認証DX推進を手掛けるスタートアップ</div>
+            <div class="job-company">ポケットサイン株式会社</div>
+          </div>
+          <div class="job-arrow">›</div>
+        </a>
+      </div>
+    </div>
+
+    <div class="job-column">
+      <div class="section-title">日系×年収1,000万円の求人 <a href="#">一覧へ ›</a></div>
+      <div class="job-list">
+        <a class="job-item" href="#">
+          <div class="job-salary">
+            <div class="salary-label">想定年収</div>
+            <div class="salary-range">1000万円 - 1400万円</div>
+          </div>
+          <div class="job-info">
+            <div class="job-title">産業リサーチおよび事業開発の担当</div>
+            <div class="job-company">株式会社三菱UFJ銀行</div>
+          </div>
+          <div class="job-arrow">›</div>
+        </a>
+        <a class="job-item" href="#">
+          <div class="job-salary">
+            <div class="salary-label">想定年収</div>
+            <div class="salary-range">1000万円 - 1090万円</div>
+          </div>
+          <div class="job-info">
+            <div class="job-title">マーケティングメディア部　AI・エージェント担当</div>
+            <div class="job-company">株式会社NTTドコモ</div>
+          </div>
+          <div class="job-arrow">›</div>
+        </a>
+        <a class="job-item" href="#">
+          <div class="job-salary">
+            <div class="salary-label">想定年収</div>
+            <div class="salary-range">1100万円 - 1250万円</div>
+          </div>
+          <div class="job-info">
+            <div class="job-title">R&Dにおけるデジタル担当</div>
+            <div class="job-company">キリンホールディングス株式会社</div>
+          </div>
+          <div class="job-arrow">›</div>
+        </a>
+        <a class="job-item" href="#">
+          <div class="job-salary">
+            <div class="salary-label">想定年収</div>
+            <div class="salary-range">1000万円 - 1300万円</div>
+          </div>
+          <div class="job-info">
+            <div class="job-title">金融機関業務（経営管理・GRC等）又は他業種連携分野における事業開発コンサルタント</div>
+            <div class="job-company">株式会社日立製作所</div>
+          </div>
+          <div class="job-arrow">›</div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEARCH SECTION -->
+<section class="search-section">
+  <div class="search-grid">
+    <div class="search-category">
+      <h3>職種から探す</h3>
+      <div class="search-list">
+        <div class="search-item"><span>人事・労務</span><span class="si-arrow">›</span></div>
+        <div class="search-item"><span>総務・広報</span><span class="si-arrow">›</span></div>
+        <div class="search-item"><span>法務・知財</span><span class="si-arrow">›</span></div>
+        <div class="search-item"><span>内部統制・監査</span><span class="si-arrow">›</span></div>
+        <div class="search-item"><span>経理・財務</span><span class="si-arrow">›</span></div>
+        <div class="search-item"><span>事業企画・営業企画</span><span class="si-arrow">›</span></div>
+        <div class="search-item"><span>営業</span><span class="si-arrow">›</span></div>
+        <div class="search-item"><span>コンサルティング</span><span class="si-arrow">›</span></div>
+        <div class="search-item"><span>商品企画・販売促進</span><span class="si-arrow">›</span></div>
+        <div class="search-item"><span>クリエイティブ（広告・デザイン）</span><span class="si-arrow">›</span></div>
+        <div class="search-item"><span>WEB・アプリ・ゲーム</span><span class="si-arrow">›</span></div>
+        <div class="search-item"><span>購買・物流・生産管理</span><span class="si-arrow">›</span></div>
+        <div class="search-item"><span>営業アシスタント・カスタマーサービス</span><span class="si-arrow">›</span></div>
+        <div class="search-item"><span>金融</span><span class="si-arrow">›</span></div>
+        <div class="search-item"><span>IT（PM・SE）</span><span class="si-arrow">›</span></div>
+        <div class="search-item"><span>技術系（機械設計・製造技術）</span><span class="si-arrow">›</span></div>
+      </div>
+    </div>
+
+    <div class="search-category">
+      <h3>業種から探す</h3>
+      <div class="search-list">
+        <div class="search-item"><span>サービス（人材・ホテル・旅行・教育）</span><span class="si-arrow">›</span></div>
+        <div class="search-item"><span>商社</span><span class="si-arrow">›</span></div>
+        <div class="search-item"><span>流通（EC・運輸・小売）</span><span class="si-arrow">›</span></div>
+        <div class="search-item"><span>消費財（食品・アパレル・トイレタリー）</span><span class="si-arrow">›</span></div>
+        <div class="search-item"><span>マスコミ（広告・制作）</span><span class="si-arrow">›</span></div>
+        <div class="search-item"><span>建設・不動産</span><span class="si-arrow">›</span></div>
+        <div class="search-item"><span>金融（銀行・証券・保険・投資）</span><span class="si-arrow">›</span></div>
+        <div class="search-item"><span>コンサルティング・シンクタンク・事務所</span><span class="si-arrow">›</span></div>
+        <div class="search-item"><span>IT・通信</span><span class="si-arrow">›</span></div>
+        <div class="search-item"><span>WEB（デジタル・メディア・ゲーム）</span><span class="si-arrow">›</span></div>
+        <div class="search-item"><span>電気・電機</span><span class="si-arrow">›</span></div>
+        <div class="search-item"><span>コンピュータハード・周辺機器</span><span class="si-arrow">›</span></div>
+        <div class="search-item"><span>半導体</span><span class="si-arrow">›</span></div>
+        <div class="search-item"><span>機械・装置</span><span class="si-arrow">›</span></div>
+        <div class="search-item"><span>自動車・部品</span><span class="si-arrow">›</span></div>
+        <div class="search-item"><span>化学</span><span class="si-arrow">›</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATISTICS -->
+<section class="stats-section">
+  <h2>数字で見るAPEX Recruitment</h2>
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-num">50<span>年以上</span></div>
+      <div class="stat-label">創業年数・確かな実績</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">12<span>万件以上</span></div>
+      <div class="stat-label">保有求人数（ハイクラス特化）</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">800<span>万円+</span></div>
+      <div class="stat-label">転職者平均年収</div>
+    </div>
+  </div>
+</section>
+
+<!-- STRENGTHS -->
+<section class="strengths-section">
+  <h2>ハイクラス転職のAPEX 3つの強み</h2>
+  <div class="strengths-grid">
+    <div class="strength-card">
+      <div class="strength-num">01</div>
+      <h3>ハイクラス転職の<br>豊富な支援実績</h3>
+      <div class="strength-chevron">∨</div>
+    </div>
+    <div class="strength-card">
+      <div class="strength-num">02</div>
+      <h3>領域特化による<br>解像度高い情報提供</h3>
+      <div class="strength-chevron">∨</div>
+    </div>
+    <div class="strength-card">
+      <div class="strength-num">03</div>
+      <h3>創業50年以上、<br>地域に根差す支援体制</h3>
+      <div class="strength-chevron">∨</div>
+    </div>
+  </div>
+</section>
+
+<!-- APPLICATION FLOW -->
+<section class="flow-section">
+  <h2>応募フロー</h2>
+  <div class="flow-steps">
+    <div class="flow-step">
+      <div class="step-label">STEP</div>
+      <div class="step-num">1</div>
+      <h3>ご登録</h3>
+      <p>まずはご相談ください。弊社コンサルタントからご連絡いたします。</p>
+    </div>
+    <div class="flow-step">
+      <div class="step-label">STEP</div>
+      <div class="step-num">2</div>
+      <h3>面談・求人紹介</h3>
+      <p>業界・職種に特化したコンサルタントが、複数人であなたをサポート。最適な求人・キャリアプランをご提案いたします。</p>
+    </div>
+    <div class="flow-step">
+      <div class="step-label">STEP</div>
+      <div class="step-num">3</div>
+      <h3>応募・面接</h3>
+      <p>ご希望求人の中から、ご応募頂いた企業へ、あなたをご紹介します。レジュメ添削、面接対策、スケジュール調整は、コンサルタントにお任せください。</p>
+    </div>
+    <div class="flow-step">
+      <div class="step-label">STEP</div>
+      <div class="step-num">4</div>
+      <h3>内定・入社</h3>
+      <p>条件交渉や入社日の調整などをお手伝いいたします。ご希望に寄って、入社に向けたアドバイス等も行っております。</p>
+    </div>
+    <div class="flow-step">
+      <div class="step-label">STEP</div>
+      <div class="step-num">5</div>
+      <h3>アフターフォロー</h3>
+      <p>ご入社後も、キャリアについてご相談がございましたら、お気軽にご連絡ください。人生をともに歩むパートナーとして、あなたのキャリアをサポートし続けます。</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-logo">
+      <div class="logo">
+        <div class="logo-icon" style="background:rgba(255,255,255,0.15);">APEX</div>
+        <div class="logo-text">
+          <div class="sub">ハイクラス転職</div>
+          <div class="main">エージェント</div>
+        </div>
+      </div>
+      <p>ハイクラス・ミドルクラスの転職を専門とする転職エージェントです。厳選された求人を、専門コンサルタントがご紹介します。</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>転職サポート</h4>
+      <ul>
+        <li><a href="#">転職支援サービスに登録する</a></li>
+        <li><a href="#">求人を探す</a></li>
+        <li><a href="#">職種から探す</a></li>
+        <li><a href="#">業種から探す</a></li>
+        <li><a href="#">エリアから探す</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>転職ノウハウ</h4>
+      <ul>
+        <li><a href="#">転職コラム</a></li>
+        <li><a href="#">面接対策</a></li>
+        <li><a href="#">レジュメの書き方</a></li>
+        <li><a href="#">年収交渉のコツ</a></li>
+        <li><a href="#">キャリア相談</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>会社情報</h4>
+      <ul>
+        <li><a href="#">会社概要</a></li>
+        <li><a href="#">プライバシーポリシー</a></li>
+        <li><a href="#">利用規約</a></li>
+        <li><a href="#">お問い合わせ</a></li>
+        <li><a href="#">採用情報</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2026 APEX Recruitment Inc. All Rights Reserved.
+  </div>
+</footer>
+
+<!-- SCROLL TO TOP -->
+<button class="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <span class="st-arrow">∧</span>
+  <span>TOP</span>
+</button>
+
+<!-- FLOATING CTA -->
+<div class="float-cta" id="floatCta">
+  <span>最短5分で無料登録</span>
+  <button class="btn-primary">転職支援サービスに登録する <span class="arrow">›</span></button>
+</div>
+
+<script>
+  const floatCta = document.getElementById('floatCta');
+
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 300) {
+      floatCta.classList.add('visible');
+    } else {
+      floatCta.classList.remove('visible');
+    }
+  });
+
+  function toggleMenu() {
+    alert('メニューを開きます（実装例）');
+  }
+</script>
+</body>
+</html>
